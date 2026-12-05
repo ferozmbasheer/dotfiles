@@ -78,6 +78,17 @@
   :custom
   (vertico-cycle t))                 ; wrap around at the top/bottom of the list
 
+;; vertico-directory: RET on a directory candidate enters it instead of
+;; opening dired; DEL deletes a whole path component.
+(use-package vertico-directory
+  :ensure nil                        ; ships with vertico
+  :after vertico
+  :bind (:map vertico-map
+              ("RET"   . vertico-directory-enter)
+              ("DEL"   . vertico-directory-delete-char)
+              ("M-DEL" . vertico-directory-delete-word))
+  :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
+
 ;; Orderless: type space-separated pieces in any order, e.g. "buf kill"
 ;; matches `kill-buffer'.
 (use-package orderless
